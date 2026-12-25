@@ -1,6 +1,6 @@
 ﻿namespace ClassCast
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -32,11 +32,14 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1092, 450);
+            BackColor = Color.FromArgb(49, 44, 81);
+            ClientSize = new Size(1225, 630);
+            Margin = new Padding(4);
+            MinimumSize = new Size(1000, 650);
             Name = "Form1";
-            Text = "Form1";
+            Text = "ClassCast";
             ResumeLayout(false);
         }
 
