@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="ClassCast.csproj" />
+  <Project Path="ClassCast.Shared/ClassCast.Shared.csproj" Id="a96b0f17-8db4-4d11-b612-114345301278" />
+  <Project Path="ClassCast.Web/ClassCast.Web.csproj" Id="accf25c3-ccc9-4118-a9a2-859203d23bd3" />
+  <Project Path="ClassCast/ClassCast.csproj" />
 </Solution>

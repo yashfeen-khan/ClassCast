@@ -9,7 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="wwwroot\style.css" />
+    <ProjectReference Include="..\ClassCast.Shared\ClassCast.Shared.csproj" />
+    <ProjectReference Include="..\ClassCast.Web\ClassCast.Web.csproj" />
   </ItemGroup>
 
 </Project>
