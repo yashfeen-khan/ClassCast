@@ -31,6 +31,7 @@
             btnShare = new Button();
             btnStop = new Button();
             lblStatus = new Label();
+            cmbSource = new ComboBox();
             SuspendLayout();
             // 
             // btnShare
@@ -56,21 +57,30 @@
             // lblStatus
             // 
             lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(244, 127);
+            lblStatus.Location = new Point(212, 126);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(107, 25);
             lblStatus.TabIndex = 2;
             lblStatus.Text = "Not Sharing";
             // 
+            // cmbSource
+            // 
+            cmbSource.FormattingEnabled = true;
+            cmbSource.Location = new Point(71, 183);
+            cmbSource.Name = "cmbSource";
+            cmbSource.Size = new Size(375, 33);
+            cmbSource.TabIndex = 3;
+            // 
             // ScreenSharePanel
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(cmbSource);
             Controls.Add(lblStatus);
             Controls.Add(btnStop);
             Controls.Add(btnShare);
             Name = "ScreenSharePanel";
-            Size = new Size(541, 195);
+            Size = new Size(528, 300);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -80,5 +90,6 @@
         private Button btnShare;
         private Button btnStop;
         private Label lblStatus;
+        private ComboBox cmbSource;
     }
 }
