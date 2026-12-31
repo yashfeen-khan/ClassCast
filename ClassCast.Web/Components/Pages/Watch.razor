@@ -1,0 +1,21 @@
+﻿@page "/watch"
+@inject NavigationManager Nav
+
+<PageTitle>Live Class</PageTitle>
+
+<h2>Live Class</h2>
+
+<iframe src="@videoUrl"
+        style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px; background:#000;"
+        allow="autoplay; fullscreen"
+        allowfullscreen></iframe>
+
+@code {
+    private string videoUrl = "";
+
+    protected override void OnInitialized()
+    {
+        var host = new Uri(Nav.Uri).Host;
+        videoUrl = $"http://{host}:8889/class";
+    }
+}
