@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddSingleton<ClassCast.Web.Services.HandService>();
+builder.Services.AddSingleton<ClassCast.Web.Services.AnnouncementService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

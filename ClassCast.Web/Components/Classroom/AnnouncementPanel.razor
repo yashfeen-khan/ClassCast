@@ -1,0 +1,25 @@
+@using ClassCast.Shared.Models.Class
+@using ClassCast.Web.Services
+@inject AnnouncementService Announcements
+@implements IDisposable
+
+<h3>Announcements</h3>
+
+
+@foreach (var item in Announcements.GetAll())
+{
+    <div class="cc-card announcement">
+        <small class="muted">@item.SentAt.ToString("HH:mm")</small>
+        <p>@item.Message</p>
+        @if (!string.IsNullOrWhiteSpace(item.Link))
+        {
+            <a href="@item.Link" target="_blank">@item.Link</a>
+        }
+    </div>
+}
+
+@code {
+    protected override void OnInitialized() => Announcements.Changed += Refresh;
+    private void Refresh() => InvokeAsync(StateHasChanged);
+    public void Dispose() => Announcements.Changed -= Refresh;
+}

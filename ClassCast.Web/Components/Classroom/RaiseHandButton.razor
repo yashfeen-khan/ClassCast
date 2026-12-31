@@ -1,0 +1,15 @@
+@using ClassCast.Web.Services
+@inject HandService Hands
+@implements IDisposable
+
+<button class="cc-btn cc-btn-hand" @onclick="() => Hands.Toggle(RollNumber)">
+    @(Hands.IsRaised(RollNumber) ? "Lower hand" : "Raise hand")
+</button>
+
+@code {
+    [Parameter] public string RollNumber { get; set; } = "";
+
+    protected override void OnInitialized() => Hands.Changed += Refresh;
+    private void Refresh() => InvokeAsync(StateHasChanged);
+    public void Dispose() => Hands.Changed -= Refresh;
+}

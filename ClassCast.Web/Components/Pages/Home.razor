@@ -1,7 +1,12 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@inject ClassCast.Web.Services.AnnouncementService Announcements
 
 <PageTitle>Home</PageTitle>
 
 <h1>Hello, world!</h1>
 
 Welcome to your new app.
+<ClassCast.Web.Components.Classroom.RaiseHandButton RollNumber="014" @rendermode="InteractiveServer" />
+<button @onclick='() => Announcements.Add(new() { Message = "Open page 12." })'>Test</button>
+<ClassCast.Web.Components.Classroom.AnnouncementPanel />

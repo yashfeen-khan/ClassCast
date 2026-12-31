@@ -58,3 +58,80 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('fonts/Outfit.ttf');
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: 'Unbounded';
+    src: url('fonts/Unbounded.ttf');
+    font-weight: 200 900;
+}
+
+body {
+    background: #312C51;
+    color: #F8F6FF;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    padding: 16px;
+}
+
+h1, h2, h3 {
+    font-family: 'Unbounded', sans-serif;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.cc-card {
+    background: #48426D;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.announcement {
+    border-left: 4px solid #F0C38E;
+}
+
+    .announcement a {
+        color: #8FD9B6;
+        text-decoration: underline;
+    }
+
+.muted {
+    color: #CFCBE8;
+    font-size: 13px;
+}
+
+.cc-btn {
+    height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #221E3D;
+    transition: background 150ms;
+}
+
+    .cc-btn:focus-visible {
+        outline: 2px solid #8FD9B6;
+    }
+
+.cc-btn-hand {
+    background: #F1AA9B;
+}
+
+    .cc-btn-hand:hover {
+        background: #F6C0B4;
+    }
+
+    .cc-btn-hand:active {
+        background: #DC9384;
+    }
