@@ -1,20 +1,18 @@
 ﻿@page "/watch"
 @rendermode InteractiveServer
 @using System.Text.Json
+@using ClassCast.Web.Services
 @implements IDisposable
+@inject SessionService Sessions
 @inject NavigationManager Nav
 
-<PageTitle>Live Class</PageTitle>
-
-<h2>Live Class</h2>
+<h3>Live Class</h3>
 
 @if (isLive)
 {
     <p>🟢 Live</p>
-    <iframe src="@videoUrl"
-            style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px; background:#000;"
-            allow="autoplay; fullscreen"
-            allowfullscreen></iframe>
+    <iframe src="@videoUrl" style="width:100%; aspect-ratio:16/9; border:0;"
+            allow="autoplay; fullscreen" allowfullscreen></iframe>
 }
 else
 {
@@ -22,29 +20,46 @@ else
 }
 
 @code {
+    [SupplyParameterFromQuery(Name = "roll")]
+    public string? Roll { get; set; }
+
     private static readonly HttpClient http = new();
     private readonly PeriodicTimer timer = new(TimeSpan.FromSeconds(2));
     private string videoUrl = "";
+    private string? connectedRoll;
     private bool isLive;
 
     protected override void OnInitialized()
     {
-        var host = new Uri(Nav.Uri).Host;
-        videoUrl = $"http://{host}:8889/class";
+        videoUrl = $"http://{new Uri(Nav.Uri).Host}:8889/class";
     }
+
+    private bool IsJoined(string? roll) =>
+        Sessions.GetStudents().Any(s => s.RollNumber.Equals(roll, StringComparison.OrdinalIgnoreCase));
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
 
+        if (!IsJoined(Roll))
+        {
+            Nav.NavigateTo("/join");
+            return;
+        }
+
+        connectedRoll = Roll;
+        Sessions.Connect(connectedRoll!);
+
         while (await timer.WaitForNextTickAsync())
         {
-            var live = await CheckLiveAsync();
-            if (live != isLive)
+            if (!IsJoined(connectedRoll))
             {
-                isLive = live;
-                StateHasChanged();
+                Nav.NavigateTo("/join");
+                return;
             }
+
+            isLive = await CheckLiveAsync();
+            StateHasChanged();
         }
     }
 
@@ -62,5 +77,9 @@ else
         }
     }
 
-    public void Dispose() => timer.Dispose();
+    public void Dispose()
+    {
+        timer.Dispose();
+        if (connectedRoll != null) Sessions.Disconnect(connectedRoll);
+    }
 }
