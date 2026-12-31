@@ -1,6 +1,9 @@
 using ClassCast.Web.Components;
+using ClassCast.Web.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<SessionService>();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
