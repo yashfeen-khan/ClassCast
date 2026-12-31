@@ -20,6 +20,7 @@ builder.WebHost.UseUrls($"http://0.0.0.0:{StreamSettings.WebPort}");
 builder.Services.AddScoped<ClassCast.Web.Services.QuizService>();
 
 var app = builder.Build();
+Console.WriteLine("TEST CODE: " + app.Services.GetRequiredService<ClassCast.Web.Services.SessionService>().CreateSession());
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

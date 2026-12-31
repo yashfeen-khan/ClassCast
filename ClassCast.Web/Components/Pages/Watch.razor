@@ -1,6 +1,7 @@
 ﻿@page "/watch"
 @rendermode InteractiveServer
 @using System.Text.Json
+@using ClassCast.Shared
 @using ClassCast.Web.Services
 @implements IDisposable
 @inject SessionService Sessions
@@ -31,7 +32,8 @@ else
 
     protected override void OnInitialized()
     {
-        videoUrl = $"http://{new Uri(Nav.Uri).Host}:8889/class";
+        var host = new Uri(Nav.Uri).Host;
+        videoUrl = $"http://{host}:{StreamSettings.WebRtcPort}/{StreamSettings.StreamName}";
     }
 
     private bool IsJoined(string? roll) =>
@@ -67,7 +69,8 @@ else
     {
         try
         {
-            var json = await http.GetStringAsync("http://127.0.0.1:9997/v3/paths/get/class");
+            var json = await http.GetStringAsync(
+                $"http://127.0.0.1:9997/v3/paths/get/{StreamSettings.StreamName}");
             using var doc = JsonDocument.Parse(json);
             return doc.RootElement.GetProperty("ready").GetBoolean();
         }
