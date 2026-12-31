@@ -1,0 +1,42 @@
+@using ClassCast.Shared
+@using ClassCast.Web.Services
+@inject QuizService Quiz
+@implements IDisposable
+
+<div class="cc-card">
+    @if (Quiz.Current is null)
+    {
+        <p>No question yet.</p>
+    }
+    else
+    {
+        <h3>@Quiz.Current.Text</h3>
+
+        @for (int i = 0; i < Quiz.Current.Options.Count; i++)
+        {
+            int index = i;
+            <button class="cc-btn" style="display:block; margin-bottom:8px"
+                    disabled="@(!Quiz.Current.IsOpen || Quiz.HasSubmitted)"
+                    @onclick="() => Quiz.SelectOption(index)">
+                @(Quiz.SelectedIndex == index ? "✔ " : "")@Quiz.Current.Options[index]
+            </button>
+        }
+
+        <button class="cc-btn"
+                disabled="@(Quiz.SelectedIndex is null || Quiz.HasSubmitted || !Quiz.Current.IsOpen)"
+                @onclick="Quiz.Submit">
+            Submit
+        </button>
+
+        @if (Quiz.HasSubmitted)
+        {
+            <p>@(Quiz.IsCorrect ? "Correct!" : "Wrong answer.")</p>
+        }
+    }
+</div>
+
+@code {
+    protected override void OnInitialized() => Quiz.OnChange += Refresh;
+    private void Refresh() => InvokeAsync(StateHasChanged);
+    public void Dispose() => Quiz.OnChange -= Refresh;
+}

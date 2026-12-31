@@ -1,12 +1,26 @@
 ﻿@page "/test"
 @rendermode InteractiveServer
-@inject ClassCast.Web.Services.AnnouncementService Announcements
+@using ClassCast.Shared
+@using ClassCast.Web.Services
+@inject QuizService Quiz
+@inject AnnouncementService Announcements
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<ClassCast.Web.Components.Classroom.RaiseHandButton RollNumber="014" />
 
-Welcome to your new app.
-<ClassCast.Web.Components.Classroom.RaiseHandButton RollNumber="014" @rendermode="InteractiveServer" />
-<button @onclick='() => Announcements.Add(new() { Message = "Open page 12." })'>Test</button>
+<button class="cc-btn" @onclick='() => Announcements.Add(new() { Message = "Open page 12." })'>Test</button>
 <ClassCast.Web.Components.Classroom.AnnouncementPanel />
+
+<button class="cc-btn" @onclick="TestQuiz">Test quiz</button>
+<ClassCast.Web.Components.Classroom.QuizCard />
+
+@code {
+    void TestQuiz() => Quiz.ShowQuestion(new Question
+    {
+        Text = "What is 2 + 2?",
+        Options = new() { "3", "4", "5" },
+        CorrectIndex = 1,
+        IsOpen = true
+    });
+}

@@ -3,6 +3,7 @@ using ClassCast.Web.Services;
 using ClassCast.Shared;
 using ClassCast.Web.Hubs;
 
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<SessionService>();
 
@@ -16,6 +17,8 @@ builder.Services.AddSingleton<ClassCast.Web.Services.AnnouncementService>();
 builder.Services.AddSignalR();
 builder.Services.AddHostedService<TeacherNotifier>();
 builder.WebHost.UseUrls($"http://0.0.0.0:{StreamSettings.WebPort}");
+builder.Services.AddScoped<ClassCast.Web.Services.QuizService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
