@@ -1,4 +1,4 @@
-﻿namespace ClassCast.Shared.Models.Class;
+﻿namespace ClassCast.Shared;
 
 public class Question
 {

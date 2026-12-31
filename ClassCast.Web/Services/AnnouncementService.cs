@@ -1,4 +1,4 @@
-﻿using ClassCast.Shared.Models.Class;
+﻿using ClassCast.Shared;
 
 namespace ClassCast.Web.Services;
 
