@@ -1,1 +1,16 @@
-﻿
+﻿@page "/classroom"
+@rendermode InteractiveServer
+
+<h3>Classroom</h3>
+<p>Joined with roll number: @Roll</p>
+
+@if (!string.IsNullOrEmpty(Roll))
+{
+    <ClassCast.Web.Components.Classroom.RaiseHandButton RollNumber="@Roll" />
+}
+
+<ClassCast.Web.Components.Classroom.AnnouncementPanel />
+
+@code {
+    [SupplyParameterFromQuery] public string? Roll { get; set; }
+}
