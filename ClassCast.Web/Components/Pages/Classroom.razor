@@ -1,4 +1,4 @@
-﻿@page "/classroom"
+﻿@* @page "/classroom"
 @rendermode InteractiveServer
 
 <h3>Classroom</h3>
@@ -12,5 +12,52 @@
 <ClassCast.Web.Components.Classroom.AnnouncementPanel />
 
 @code {
+    [SupplyParameterFromQuery] public string? Roll { get; set; } *@
+@* } *@
+@page "/classroom"
+@rendermode InteractiveServer
+@using ClassCast.Web.Services
+@inject SessionService Sessions
+@inject NavigationManager Nav
+@implements IDisposable
+
+<h3>Classroom</h3>
+<p>Joined with roll number: @Roll</p>
+
+@if (!string.IsNullOrEmpty(Roll))
+{
+    <ClassCast.Web.Components.Classroom.RaiseHandButton RollNumber="@Roll" />
+}
+
+<ClassCast.Web.Components.Classroom.AnnouncementPanel />
+
+@code {
     [SupplyParameterFromQuery] public string? Roll { get; set; }
+    private bool connected;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        if (!IsJoined()) { Nav.NavigateTo("/"); return; }
+
+        Sessions.Changed += CheckSession;
+        connected = true;
+        Sessions.Connect(Roll!);
+    }
+
+    private bool IsJoined() => Sessions.GetStudents()
+        .Any(s => s.RollNumber.Equals(Roll, StringComparison.OrdinalIgnoreCase));
+
+    private void CheckSession() => InvokeAsync(() =>
+    {
+        if (!IsJoined()) Nav.NavigateTo("/");
+    });
+
+    public void Dispose()
+    {
+        if (!connected) return;
+        Sessions.Changed -= CheckSession;
+        Sessions.Disconnect(Roll!);
+    }
 }
