@@ -1,5 +1,4 @@
-﻿using ClassCast.Interaction;
-using ClassCast.Shared.Models.Class;
+﻿using ClassCast.Shared.Models.Class;
 using System.Diagnostics;
 
 namespace ClassCast;
@@ -106,6 +105,9 @@ public class AnnouncementsPanel : UserControl
         Font = new Font("Segoe UI", 11),
         Margin = new Padding(3, 8, 3, 4)
     };
+
+    private void InitializeComponent()
+    {}
 
     // One sent announcement: orange bar, time, message and link.
     static Control MakeCard(Announcement a)

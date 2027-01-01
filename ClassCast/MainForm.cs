@@ -132,18 +132,20 @@ namespace ClassCast
             btnCreateClass.Text = "Create Class";
             btnAnnounce.Visible = quizBtn.Visible = false;
             lblCount.Visible = lstStudents.Visible = false;
+
             var service = new FakeClassService();
             var announcements = new AnnouncementsPanel(service) { Visible = false };
             var hands = new HandsPanel(service) { Visible = false };
+            var quiz = new QuizPanel(service) { Visible = false };
+            var screens = new UserControl[] { announcements, hands, quiz };
 
-            foreach (UserControl screen in new UserControl[] { announcements, hands })
+            foreach (var screen in screens)
             {
                 Controls.Add(screen);
                 screen.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
                 screen.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             }
 
-            // A new "Hands" button, to the left of Announcements.
             var btnHands = new Button
             {
                 Text = "Hands",
@@ -161,19 +163,25 @@ namespace ClassCast
             void Toggle(UserControl screen)
             {
                 bool show = !screen.Visible;
-                announcements.Visible = hands.Visible = false;
+                foreach (var other in screens) other.Visible = false;
                 screen.Visible = show;
                 screen.BringToFront();
             }
 
             btnAnnounce.Click += (s, e) => Toggle(announcements);
+            quizBtn.Click += (s, e) => Toggle(quiz);
             btnHands.Click += (s, e) =>
             {
                 service.RaiseTestHand(); // temporary, for testing only
                 Toggle(hands);
             };
             btnCreateClass.Click += (s, e) => btnHands.Visible = true;
-            btnEndClass.Click += (s, e) => btnHands.Visible = announcements.Visible = hands.Visible = false;
+            btnEndClass.Click += async (s, e) =>
+            {
+                btnHands.Visible = false;
+                foreach (var screen in screens) screen.Visible = false;
+                await quiz.CloseCurrent();
+            };
         }
 
         private void lblAddress_Click(object sender, EventArgs e)
