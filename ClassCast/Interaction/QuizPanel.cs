@@ -90,6 +90,11 @@ public class QuizPanel : UserControl
             close.Enabled = true;
             error.Text = "";
             ShowResults(new int[options.Count]);
+
+            // Empty the form for the next question.
+            questionBox.Clear();
+            foreach (var box in optionBoxes) box.Clear();
+            foreach (var radio in correct) radio.Checked = false;
         }
         catch (Exception ex) { publish.Enabled = true; error.Text = "Not published: " + ex.Message; }
     }

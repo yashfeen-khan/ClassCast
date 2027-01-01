@@ -33,7 +33,6 @@ namespace ClassCast
             pnlTop.BackColor = ColorTranslator.FromHtml("#48426D");
             foreach (Button b in new[] { btnAnnounce, quizBtn })
             {
-                
                 b.FlatStyle = FlatStyle.Flat;
                 b.BackColor = Color.White;
                 b.ForeColor = ColorTranslator.FromHtml("#312C51");
@@ -46,7 +45,7 @@ namespace ClassCast
                 b.Size = new Size(180, 40);
                 b.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             }
-           
+
             void PlaceButtons()
             {
                 btnEndClass.Location = new Point(pnlTop.Width - 196, 12);
@@ -92,6 +91,58 @@ namespace ClassCast
             lstStudents.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             lblCount.Visible = lstStudents.Visible = false;
 
+            // ---------- A3 screens: announcements, hands, quiz ----------
+            var service = new FakeClassService();
+            var announcements = new AnnouncementsPanel(service) { Visible = false };
+            var hands = new HandsPanel(service) { Visible = false };
+            var quiz = new QuizPanel(service) { Visible = false };
+            var screens = new UserControl[] { announcements, hands, quiz };
+
+            foreach (var screen in screens)
+            {
+                Controls.Add(screen);
+                screen.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
+                screen.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            }
+
+            btnAnnounce.Text = "Announcement";
+
+            var btnHands = new Button
+            {
+                Text = "Hands",
+                Size = new Size(120, 40),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.White,
+                ForeColor = Theme.Background,
+                Visible = false
+            };
+            pnlTop.Controls.Add(btnHands);
+            void PlaceHands() => btnHands.Location = new Point(btnAnnounce.Left - 132, 12);
+            pnlTop.Resize += (s, e) => PlaceHands();
+            PlaceHands();
+
+            void Toggle(UserControl screen)
+            {
+                bool show = !screen.Visible;
+                foreach (var other in screens) other.Visible = false;
+                screen.Visible = show;
+                screen.BringToFront();
+            }
+
+            btnAnnounce.Click += (s, e) => Toggle(announcements);
+            quizBtn.Click += (s, e) => Toggle(quiz);
+            btnHands.Click += (s, e) =>
+            {
+                service.RaiseTestHand(); // temporary, for testing only
+                Toggle(hands);
+            };
+            btnCreateClass.Click += (s, e) => btnHands.Visible = true;
+            btnEndClass.Click += async (s, e) =>
+            {
+                btnHands.Visible = false;
+                foreach (var screen in screens) screen.Visible = false;
+                await quiz.CloseCurrent();
+            };
         }
 
         private void btnCreateClass_Click(object sender, EventArgs e)
@@ -132,56 +183,6 @@ namespace ClassCast
             btnCreateClass.Text = "Create Class";
             btnAnnounce.Visible = quizBtn.Visible = false;
             lblCount.Visible = lstStudents.Visible = false;
-
-            var service = new FakeClassService();
-            var announcements = new AnnouncementsPanel(service) { Visible = false };
-            var hands = new HandsPanel(service) { Visible = false };
-            var quiz = new QuizPanel(service) { Visible = false };
-            var screens = new UserControl[] { announcements, hands, quiz };
-
-            foreach (var screen in screens)
-            {
-                Controls.Add(screen);
-                screen.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
-                screen.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            }
-
-            var btnHands = new Button
-            {
-                Text = "Hands",
-                Size = new Size(120, 40),
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.White,
-                ForeColor = Theme.Background,
-                Visible = false
-            };
-            pnlTop.Controls.Add(btnHands);
-            void PlaceHands() => btnHands.Location = new Point(btnAnnounce.Left - 132, 12);
-            pnlTop.Resize += (s, e) => PlaceHands();
-            PlaceHands();
-
-            void Toggle(UserControl screen)
-            {
-                bool show = !screen.Visible;
-                foreach (var other in screens) other.Visible = false;
-                screen.Visible = show;
-                screen.BringToFront();
-            }
-
-            btnAnnounce.Click += (s, e) => Toggle(announcements);
-            quizBtn.Click += (s, e) => Toggle(quiz);
-            btnHands.Click += (s, e) =>
-            {
-                service.RaiseTestHand(); // temporary, for testing only
-                Toggle(hands);
-            };
-            btnCreateClass.Click += (s, e) => btnHands.Visible = true;
-            btnEndClass.Click += async (s, e) =>
-            {
-                btnHands.Visible = false;
-                foreach (var screen in screens) screen.Visible = false;
-                await quiz.CloseCurrent();
-            };
         }
 
         private void lblAddress_Click(object sender, EventArgs e)
