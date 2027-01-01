@@ -92,18 +92,35 @@ namespace ClassCast
             lblCount.Visible = lstStudents.Visible = false;
 
             // ---------- A3 screens: announcements, hands, quiz ----------
-            var service = new FakeClassService();
-            var announcements = new AnnouncementsPanel(service) { Visible = false };
-            var hands = new HandsPanel(service) { Visible = false };
-            var quiz = new QuizPanel(service) { Visible = false };
-            var screens = new UserControl[] { announcements, hands, quiz };
+            FakeClassService service = null!;
+            AnnouncementsPanel announcements = null!;
+            HandsPanel hands = null!;
+            QuizPanel quiz = null!;
+            UserControl[] screens = Array.Empty<UserControl>();
 
-            foreach (var screen in screens)
+            // Makes new, empty screens. Used at start and after each class.
+            void BuildScreens()
             {
-                Controls.Add(screen);
-                screen.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
-                screen.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+                foreach (var old in screens)
+                {
+                    Controls.Remove(old);
+                    old.Dispose();
+                }
+
+                service = new FakeClassService();
+                announcements = new AnnouncementsPanel(service) { Visible = false };
+                hands = new HandsPanel(service) { Visible = false };
+                quiz = new QuizPanel(service) { Visible = false };
+                screens = new UserControl[] { announcements, hands, quiz };
+
+                foreach (var screen in screens)
+                {
+                    Controls.Add(screen);
+                    screen.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
+                    screen.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+                }
             }
+            BuildScreens();
 
             btnAnnounce.Text = "Announcement";
 
@@ -140,8 +157,8 @@ namespace ClassCast
             btnEndClass.Click += async (s, e) =>
             {
                 btnHands.Visible = false;
-                foreach (var screen in screens) screen.Visible = false;
-                await quiz.CloseCurrent();
+                await quiz.CloseCurrent(); // stop the open question first
+                BuildScreens();            // throw away the old class's data
             };
         }
 
