@@ -132,17 +132,48 @@ namespace ClassCast
             btnCreateClass.Text = "Create Class";
             btnAnnounce.Visible = quizBtn.Visible = false;
             lblCount.Visible = lstStudents.Visible = false;
-            var announcements = new AnnouncementsPanel(new FakeClassService()) { Visible = false };
-            Controls.Add(announcements);
-            announcements.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
-            announcements.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            var service = new FakeClassService();
+            var announcements = new AnnouncementsPanel(service) { Visible = false };
+            var hands = new HandsPanel(service) { Visible = false };
 
-            btnAnnounce.Click += (s, e) =>
+            foreach (UserControl screen in new UserControl[] { announcements, hands })
             {
-                announcements.Visible = !announcements.Visible;
-                announcements.BringToFront();
+                Controls.Add(screen);
+                screen.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
+                screen.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            }
+
+            // A new "Hands" button, to the left of Announcements.
+            var btnHands = new Button
+            {
+                Text = "Hands",
+                Size = new Size(120, 40),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.White,
+                ForeColor = Theme.Background,
+                Visible = false
             };
-            btnEndClass.Click += (s, e) => announcements.Visible = false;
+            pnlTop.Controls.Add(btnHands);
+            void PlaceHands() => btnHands.Location = new Point(btnAnnounce.Left - 132, 12);
+            pnlTop.Resize += (s, e) => PlaceHands();
+            PlaceHands();
+
+            void Toggle(UserControl screen)
+            {
+                bool show = !screen.Visible;
+                announcements.Visible = hands.Visible = false;
+                screen.Visible = show;
+                screen.BringToFront();
+            }
+
+            btnAnnounce.Click += (s, e) => Toggle(announcements);
+            btnHands.Click += (s, e) =>
+            {
+                service.RaiseTestHand(); // temporary, for testing only
+                Toggle(hands);
+            };
+            btnCreateClass.Click += (s, e) => btnHands.Visible = true;
+            btnEndClass.Click += (s, e) => btnHands.Visible = announcements.Visible = hands.Visible = false;
         }
 
         private void lblAddress_Click(object sender, EventArgs e)
