@@ -132,6 +132,17 @@ namespace ClassCast
             btnCreateClass.Text = "Create Class";
             btnAnnounce.Visible = quizBtn.Visible = false;
             lblCount.Visible = lstStudents.Visible = false;
+            var announcements = new AnnouncementsPanel(new FakeClassService()) { Visible = false };
+            Controls.Add(announcements);
+            announcements.Bounds = new Rectangle(0, pnlTop.Bottom, ClientSize.Width, ClientSize.Height - pnlTop.Bottom);
+            announcements.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            btnAnnounce.Click += (s, e) =>
+            {
+                announcements.Visible = !announcements.Visible;
+                announcements.BringToFront();
+            };
+            btnEndClass.Click += (s, e) => announcements.Visible = false;
         }
 
         private void lblAddress_Click(object sender, EventArgs e)
