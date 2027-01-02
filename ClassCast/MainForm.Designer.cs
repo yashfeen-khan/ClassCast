@@ -50,7 +50,7 @@
             btnCreateClass.TabIndex = 0;
             btnCreateClass.Text = "Create Class";
             btnCreateClass.UseVisualStyleBackColor = true;
-            btnCreateClass.Click += btnCreateClass_Click;
+            btnCreateClass.Click += BtnCreateClass_Click;
             // 
             // lblCode
             // 
@@ -71,7 +71,7 @@
             btnEndClass.TabIndex = 2;
             btnEndClass.Text = "End Class";
             btnEndClass.UseVisualStyleBackColor = true;
-            btnEndClass.Click += btnEndClass_Click;
+            btnEndClass.Click += BtnEndClass_Click;
             // 
             // lblAddress
             // 
@@ -82,7 +82,7 @@
             lblAddress.Size = new Size(152, 30);
             lblAddress.TabIndex = 3;
             lblAddress.Text = "No address yet";
-            lblAddress.Click += lblAddress_Click;
+            lblAddress.Click += LblAddress_Click;
             // 
             // pnlTop
             // 
@@ -135,7 +135,7 @@
             lblTitle.Size = new Size(100, 30);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "ClassCast";
-            lblTitle.Click += label1_Click;
+            lblTitle.Click += Label1_Click;
             // 
             // lblCount
             // 
